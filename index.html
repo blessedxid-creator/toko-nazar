@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Nazar - Belanja Sembako Murah, Segar & Siap Antar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Hide scrollbar for category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Info Bar -->
+    <div class="bg-emerald-800 text-emerald-50 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-truck-fast text-amber-400 mr-1.5"></i> Gratis Ongkir untuk belanja min. Rp
+                    100.000!</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline"><i class="fa-regular fa-clock text-amber-400 mr-1.5"></i> Buka Setiap
+                    Hari: 07.00 - 21.00 WIB</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#info-toko" class="hover:text-amber-300 transition">Lokasi Toko</a>
+                <span>•</span>
+                <a href="https://wa.me/6281234567890" target="_blank" class="hover:text-amber-300 transition"><i
+                        class="fa-brands fa-whatsapp mr-1"></i> Bantuan CS</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigasi Sticky -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+
+                <!-- Logo Toko Nazar -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div
+                        class="w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-basket-shopping text-lg sm:text-xl text-amber-300"></i>
+                    </div>
+                    <div>
+                        <span
+                            class="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-800 block leading-none">Toko
+                            <span class="text-amber-500">Nazar</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wide">Sembako Hemat & Segar</span>
+                    </div>
+                </a>
+
+                <!-- Bilah Pencarian (Desktop & Tablet) -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInputDesktop"
+                            placeholder="Cari beras, minyak goreng, gula, mie instan..."
+                            class="w-full pl-11 pr-10 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <button id="clearSearchDesktop"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Keranjang Belanja -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()"
+                        class="relative flex items-center gap-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-cart-shopping text-emerald-600 text-lg"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cartBadge"
+                            class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow-sm transition-transform">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bilah Pencarian (Mobile) -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="searchInputMobile" placeholder="Cari kebutuhan dapur Anda..."
+                        class="w-full pl-10 pr-9 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all">
+                    <i
+                        class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <button id="clearSearchMobile"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Hero Banner Section -->
+        <section
+            class="relative bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-900 text-white overflow-hidden">
+            <!-- Dekorasi Latar -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400 blur-3xl"></div>
+                <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-emerald-300 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                        <div
+                            class="inline-flex items-center gap-2 bg-emerald-900/60 border border-emerald-500/30 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-amber-300">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            Promo Belanja Bulanan Lebih Hemat!
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            Belanja Sembako Lengkap, Murah & <span class="text-amber-400">Siap Antar ke Rumah</span>
+                        </h1>
+                        <p
+                            class="text-emerald-100 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Penuhi kebutuhan dapur keluarga Anda di <strong>Toko Nazar</strong>. Harga bersahabat untuk
+                            pembelian eceran maupun grosir, kualitas terjamin segar setiap hari.
+                        </p>
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                            <a href="#katalog"
+                                class="w-full sm:w-auto px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold rounded-xl shadow-lg shadow-amber-500/30 transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <span>Belanja Sekarang</span>
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                            <a href="#keunggulan"
+                                class="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition-all text-center">
+                                Cek Promo Ongkir
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi Keranjang Sembako Modern (SVG & Cards) -->
+                    <div class="lg:col-span-5 hidden sm:flex justify-center">
+                        <div
+                            class="relative w-full max-w-md bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div
+                                    class="bg-white rounded-2xl p-4 text-slate-800 shadow-md transform -rotate-2 hover:rotate-0 transition-transform">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-3">
+                                        🌾
+                                    </div>
+                                    <p class="font-bold text-sm">Beras Premium</p>
+                                    <p class="text-xs text-slate-500">Pulen & Wangi Alami</p>
+                                    <span
+                                        class="inline-block mt-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Mulai
+                                        Rp 74.000</span>
+                                </div>
+                                <div
+                                    class="bg-white rounded-2xl p-4 text-slate-800 shadow-md transform rotate-2 translate-y-3 hover:rotate-0 transition-transform">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl mb-3">
+                                        🌻
+                                    </div>
+                                    <p class="font-bold text-sm">Minyak Goreng</p>
+                                    <p class="text-xs text-slate-500">Jernih 2x Penyaringan</p>
+                                    <span
+                                        class="inline-block mt-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Hemat
+                                        Rp 35.500</span>
+                                </div>
+                                <div
+                                    class="bg-white rounded-2xl p-4 text-slate-800 shadow-md transform rotate-1 hover:rotate-0 transition-transform">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-3">
+                                        🥚
+                                    </div>
+                                    <p class="font-bold text-sm">Telur Ayam Segar</p>
+                                    <p class="text-xs text-slate-500">Langsung dari Peternak</p>
+                                    <span
+                                        class="inline-block mt-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Rp
+                                        28.000 / kg</span>
+                                </div>
+                                <div
+                                    class="bg-white rounded-2xl p-4 text-slate-800 shadow-md transform -rotate-1 translate-y-3 hover:rotate-0 transition-transform">
+                                    <div
+                                        class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-2xl mb-3">
+                                        🍜
+                                    </div>
+                                    <p class="font-bold text-sm">Mie Instan Dus</p>
+                                    <p class="text-xs text-slate-500">Stok Aman Keluarga</p>
+                                    <span
+                                        class="inline-block mt-2 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Harga
+                                        Grosir!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Produk Section -->
+        <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+            <!-- Header Katalog & Filter Kategori -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Katalog Sembako</h2>
+                    <p class="text-slate-500 text-sm mt-1">Pilih produk kebutuhan Anda dan masukkan ke keranjang belanja
+                    </p>
+                </div>
+                <div class="text-sm text-slate-600 font-medium">
+                    Menampilkan <span id="productCount" class="font-bold text-emerald-700">12</span> produk
+                </div>
+            </div>
+
+            <!-- Filter Kategori (Horizontal Scroll di Mobile) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6" id="categoryContainer">
+                <!-- Kategori akan di-render lewat JS -->
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Kartu produk akan di-render lewat JS -->
+            </div>
+
+            <!-- State Kosong jika Pencarian Tidak Ditemukan -->
+            <div id="emptyState"
+                class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div
+                    class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Produk tidak ditemukan</h3>
+                <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto">Maaf, kami tidak menemukan produk yang sesuai
+                    dengan kata kunci pencarian Anda. Coba kata kunci lain atau lihat semua kategori.</p>
+                <button onclick="resetFilters()"
+                    class="mt-5 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition">
+                    Tampilkan Semua Produk
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Bagian Keunggulan Toko Nazar -->
+        <section id="keunggulan" class="bg-white border-y border-slate-200 py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider">Mengapa Memilih
+                        Kami?</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Belanja Nyaman di Toko Nazar
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-2">Komitmen kami memberikan pelayanan terbaik dan harga paling
+                        bersahabat untuk keluarga Indonesia.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Keunggulan 1 -->
+                    <div
+                        class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Harga Grosir & Eceran</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Beli satuan tetap murah, beli dus-dusan
+                            jauh lebih hemat. Cocok untuk rumah tangga maupun warung.</p>
+                    </div>
+
+                    <!-- Keunggulan 2 -->
+                    <div
+                        class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Produk Selalu Baru</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Perputaran stok cepat menjamin seluruh
+                            bahan pokok memiliki tanggal kedaluwarsa yang masih lama dan segar.</p>
+                    </div>
+
+                    <!-- Keunggulan 3 -->
+                    <div
+                        class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Pesan Antar Cepat</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Pesanan langsung diantar oleh kurir Toko
+                            Nazar di hari yang sama. Gratis ongkir minimal belanja Rp 100.000.</p>
+                    </div>
+
+                    <!-- Keunggulan 4 -->
+                    <div
+                        class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:shadow-md transition-all">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Order Mudah via WA</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Tidak perlu registrasi rumit. Pilih
+                            barang, isi alamat, dan kirim daftar pesanan langsung ke WhatsApp kami.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer & Info Toko -->
+    <footer id="info-toko" class="bg-slate-900 text-slate-300 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-basket-shopping text-amber-300"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">Toko <span
+                                class="text-amber-400">Nazar</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Pusat belanja sembako terpercaya dengan harga jujur, timbangan pas, dan pelayanan ramah untuk
+                        memenuhi kebutuhan pokok harian Anda.
+                    </p>
+                </div>
+
+                <!-- Alamat & Kontak -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base">Alamat & Kontak</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-emerald-500 mt-1"></i>
+                            <span>Jl. Raya Pasar Baru No. 45, Kec. Tawang, Kota Tasikmalaya, Jawa Barat 46115</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+                            <span>0812-3456-7890 (Admin Order)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-emerald-500"></i>
+                            <span>halo@tokonazar.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base">Jam Operasional</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex justify-between">
+                            <span>Senin - Sabtu:</span>
+                            <span class="text-white font-medium">07.00 - 21.00 WIB</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Minggu & Libur:</span>
+                            <span class="text-white font-medium">07.30 - 20.00 WIB</span>
+                        </li>
+                        <li class="pt-2">
+                            <span
+                                class="inline-block bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 text-xs px-3 py-1 rounded-lg">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Pengiriman Instan Setiap Hari
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold text-base">Metode Pembayaran</h4>
+                    <p class="text-sm text-slate-400">Bayar mudah saat barang sampai (COD) atau transfer:</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span
+                            class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-white">COD
+                            (Tunai)</span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-amber-400">QRIS</span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-blue-400">BCA</span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-sky-400">BRI</span>
+                        <span
+                            class="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-orange-400">Mandiri</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+                class="pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 Toko Nazar. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Dibuat dengan <i class="fa-solid fa-heart text-red-500"></i> untuk kemudahan belanja keluarga.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button untuk Mobile -->
+    <button onclick="toggleCart()" id="floatingCartBtn"
+        class="fixed bottom-5 right-5 z-30 md:hidden bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-2xl shadow-xl shadow-emerald-900/30 flex items-center gap-2.5 transition-transform active:scale-95">
+        <i class="fa-solid fa-cart-shopping text-lg"></i>
+        <span id="floatingCartCount" class="font-bold text-sm">0 Item</span>
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-full max-w-sm px-4">
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER DRAWER KERANJANG BELANJA
+    ====================================================================== -->
+    <div id="cartDrawerOverlay" onclick="toggleCart()"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+
+    <aside id="cartDrawer"
+        class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 bg-emerald-800 text-white flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-basket-shopping text-amber-400 text-lg"></i>
+                <h3 class="font-bold text-lg">Keranjang Belanja</h3>
+            </div>
+            <button onclick="toggleCart()"
+                class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Promo Gratis Ongkir Progress Bar -->
+        <div id="freeShippingBanner"
+            class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 text-xs text-amber-900 shrink-0">
+            <div class="flex items-center justify-between mb-1">
+                <span id="shippingPromoText" class="font-medium">Belanja <strong>Rp 100.000</strong> lagi untuk
+                    <strong>Gratis Ongkir!</strong></span>
+                <i class="fa-solid fa-truck-fast text-amber-600"></i>
+            </div>
+            <div class="w-full bg-amber-200/70 rounded-full h-1.5 overflow-hidden">
+                <div id="shippingProgressBar" class="bg-emerald-600 h-1.5 rounded-full transition-all duration-300"
+                    style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Drawer Body (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+            <!-- Daftar Item Keranjang -->
+            <div id="cartItemsContainer" class="space-y-3">
+                <!-- Item akan di-render lewat JS -->
+            </div>
+
+            <!-- Form Pengiriman (Muncul jika keranjang tidak kosong) -->
+            <div id="checkoutFormSection" class="hidden space-y-4 pt-4 border-t border-slate-200">
+                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-emerald-600"></i> Metode Pengiriman & Data Pemesan
+                </h4>
+
+                <!-- Pilihan Pengiriman -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="deliveryMethod" value="delivery" checked onchange="updateCartUI()"
+                            class="peer sr-only">
+                        <div
+                            class="p-3 rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 transition-all text-center">
+                            <i class="fa-solid fa-motorcycle text-emerald-600 text-base mb-1 block"></i>
+                            <span class="text-xs font-bold text-slate-800 block">Kurir Toko Nazar</span>
+                            <span id="deliveryFeeLabel" class="text-[11px] text-slate-500">Ongkir Rp 10.000</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="deliveryMethod" value="pickup" onchange="updateCartUI()"
+                            class="peer sr-only">
+                        <div
+                            class="p-3 rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 transition-all text-center">
+                            <i class="fa-solid fa-store text-amber-600 text-base mb-1 block"></i>
+                            <span class="text-xs font-bold text-slate-800 block">Ambil di Toko</span>
+                            <span class="text-[11px] text-emerald-600 font-medium">Gratis (Rp 0)</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Input Nama -->
+                <div>
+                    <label for="customerName" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap
+                        Pemesan <span class="text-red-500">*</span></label>
+                    <input type="text" id="customerName" placeholder="Contoh: Ibu Siti Aminah"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+
+                <!-- Input Alamat (Sembunyikan jika ambil di toko) -->
+                <div id="addressInputWrapper">
+                    <label for="customerAddress" class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap
+                        Pengiriman <span class="text-red-500">*</span></label>
+                    <textarea id="customerAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan..."
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-emerald-500"></textarea>
+                </div>
+
+                <!-- Catatan Opsional -->
+                <div>
+                    <label for="orderNotes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Tambahan
+                        (Opsional)</label>
+                    <input type="text" id="orderNotes" placeholder="Contoh: Bayar COD uang pas / titip di satpam"
+                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-emerald-500">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Drawer Footer (Ringkasan & Tombol WhatsApp) -->
+        <div id="cartFooter" class="hidden p-5 bg-slate-50 border-t border-slate-200 shrink-0 space-y-3">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal Produk</span>
+                    <span id="cartSubtotal" class="font-semibold text-slate-800">Rp 0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Ongkos Kirim</span>
+                    <span id="cartShippingCost" class="font-semibold text-slate-800">Rp 0</span>
+                </div>
+                <div
+                    class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total Pembayaran</span>
+                    <span id="cartGrandTotal" class="text-emerald-700">Rp 0</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutWhatsApp()"
+                class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all active:scale-98">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Pesan via WhatsApp</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =====================================================================
+         MODAL KONFIRMASI PESANAN INTERAKTIF
+    ====================================================================== -->
+    <div id="orderModal"
+        class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all space-y-4">
+            <div
+                class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="text-center">
+                <h3 class="text-xl font-extrabold text-slate-900">Pesanan Siap Dikirim!</h3>
+                <p class="text-sm text-slate-500 mt-1">Rincian pesanan Anda telah dirangkum otomatis untuk dikirim ke
+                    WhatsApp admin <strong>Toko Nazar</strong>.</p>
+            </div>
+
+            <!-- Preview Pesan -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 font-mono whitespace-pre-wrap max-h-48 overflow-y-auto"
+                id="waMessagePreview"></div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button onclick="closeOrderModal()"
+                    class="w-full sm:w-1/3 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                    Tutup
+                </button>
+                <a id="waDirectLink" href="#" target="_blank" onclick="completeOrderCleanup()"
+                    class="w-full sm:w-2/3 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition">
+                    <span>Buka WhatsApp Sekarang</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // =====================================================================
+        // 1. DATA KATALOG PRODUK TOKO NAZAR
+        // =====================================================================
+        const CATEGORIES = [
+            "Semua",
+            "Beras & Biji-bijian",
+            "Minyak & Mentega",
+            "Gula & Garam",
+            "Mie & Makanan Instan",
+            "Bumbu Dapur",
+            "Minuman & Susu"
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Beras Pandan Wangi Premium",
+                unit: "5 kg",
+                price: 76500,
+                oldPrice: 82000,
+                category: "Beras & Biji-bijian",
+                badge: "Terlaris",
+                badgeColor: "bg-amber-500",
+                emoji: "🌾",
+                bgGradient: "from-amber-50 to-orange-100",
+                desc: "Beras pulen alami, wangi pandan asli, bersih tanpa pemutih."
+            },
+            {
+                id: 2,
+                name: "Minyak Goreng Bimoli Pouch",
+                unit: "2 Liter",
+                price: 35500,
+                oldPrice: 38000,
+                category: "Minyak & Mentega",
+                badge: "Promo",
+                badgeColor: "bg-red-500",
+                emoji: "🌻",
+                bgGradient: "from-yellow-50 to-amber-100",
+                desc: "Minyak goreng kelapa sawit pilihan dengan 2x penyaringan."
+            },
+            {
+                id: 3,
+                name: "Gula Pasir Gulaku Tebu",
+                unit: "1 kg",
+                price: 17500,
+                oldPrice: null,
+                category: "Gula & Garam",
+                badge: null,
+                badgeColor: "",
+                emoji: "🧊",
+                bgGradient: "from-emerald-50 to-teal-100",
+                desc: "Gula kristal putih murni dari tebu pilihan berkualitas."
+            },
+            {
+                id: 4,
+                name: "Telur Ayam Negeri Segar",
+                unit: "1 kg (±16 butir)",
+                price: 28000,
+                oldPrice: 30000,
+                category: "Beras & Biji-bijian",
+                badge: "Segar Harian",
+                badgeColor: "bg-emerald-600",
+                emoji: "🥚",
+                bgGradient: "from-orange-50 to-amber-100",
+                desc: "Telur ayam negeri segar langsung dari peternakan pilihan."
+            },
+            {
+                id: 5,
+                name: "Indomie Mi Goreng Spesial",
+                unit: "1 Dus (40 pcs)",
+                price: 116000,
+                oldPrice: 124000,
+                category: "Mie & Makanan Instan",
+                badge: "Harga Grosir",
+                badgeColor: "bg-amber-500",
+                emoji: "🍜",
+                bgGradient: "from-red-50 to-orange-100",
+                desc: "Stok mie goreng favorit keluarga, lebih hemat beli 1 dus."
+            },
+            {
+                id: 6,
+                name: "Tepung Terigu Segitiga Biru",
+                unit: "1 kg",
+                price: 13500,
+                oldPrice: null,
+                category: "Beras & Biji-bijian",
+                badge: null,
+                badgeColor: "",
+                emoji: "🥟",
+                bgGradient: "from-blue-50 to-indigo-100",
+                desc: "Tepung terigu protein sedang serbaguna untuk aneka kue & gorengan."
+            },
+            {
+                id: 7,
+                name: "Kecap Manis Bango Refill",
+                unit: "520 ml",
+                price: 22500,
+                oldPrice: 25000,
+                category: "Bumbu Dapur",
+                badge: "Promo",
+                badgeColor: "bg-red-500",
+                emoji: "🫗",
+                bgGradient: "from-stone-100 to-amber-100",
+                desc: "Dibuat dari kedelai hitam Mallika berkualitas tinggi."
+            },
+            {
+                id: 8,
+                name: "Kopi Kapal Api Special",
+                unit: "165 gram",
+                price: 15000,
+                oldPrice: null,
+                category: "Minuman & Susu",
+                badge: "Terlaris",
+                badgeColor: "bg-amber-500",
+                emoji: "☕",
+                bgGradient: "from-amber-100 to-stone-200",
+                desc: "Kopi bubuk hitam murni dengan aroma khas yang mantap."
+            },
+            {
+                id: 9,
+                name: "Susu Kental Manis Frisian Flag",
+                unit: "Pouch 545g",
+                price: 16500,
+                oldPrice: 18000,
+                category: "Minuman & Susu",
+                badge: null,
+                badgeColor: "",
+                emoji: "🥛",
+                bgGradient: "from-sky-50 to-blue-100",
+                desc: "Krimer kental manis nikmat untuk campuran minuman dan roti."
+            },
+            {
+                id: 10,
+                name: "Garam Meja Beryodium Refina",
+                unit: "500 gram",
+                price: 6500,
+                oldPrice: null,
+                category: "Gula & Garam",
+                badge: null,
+                badgeColor: "",
+                emoji: "🧂",
+                bgGradient: "from-cyan-50 to-slate-100",
+                desc: "Garam halus putih bersih mengandung yodium tinggi."
+            },
+            {
+                id: 11,
+                name: "Mie Sedaap Rasa Soto",
+                unit: "5 Bungkus",
+                price: 14500,
+                oldPrice: 16000,
+                category: "Mie & Makanan Instan",
+                badge: "Hemat",
+                badgeColor: "bg-emerald-600",
+                emoji: "🍲",
+                bgGradient: "from-lime-50 to-emerald-100",
+                desc: "Mie kuah rasa soto segar lengkap dengan serbuk koya gurih."
+            },
+            {
+                id: 12,
+                name: "Teh Celup SariWangi Asli",
+                unit: "Isi 50 Kantong",
+                price: 11500,
+                oldPrice: null,
+                category: "Minuman & Susu",
+                badge: null,
+                badgeColor: "",
+                emoji: "🫖",
+                bgGradient: "from-emerald-50 to-green-100",
+                desc: "Teh hitam pilihan untuk kehangatan bersama keluarga."
+            },
+            {
+                id: 13,
+                name: "Mentega Blue Band Serbaguna",
+                unit: "Sachet 200g",
+                price: 9500,
+                oldPrice: 11000,
+                category: "Minyak & Mentega",
+                badge: null,
+                badgeColor: "",
+                emoji: "🧈",
+                bgGradient: "from-yellow-50 to-amber-100",
+                desc: "Margarin kaya Omega 3 & 6 untuk menumis dan olesan roti."
+            },
+            {
+                id: 14,
+                name: "Saus Sambal ABC Asli",
+                unit: "Botol 335ml",
+                price: 14000,
+                oldPrice: null,
+                category: "Bumbu Dapur",
+                badge: null,
+                badgeColor: "",
+                emoji: "🌶️",
+                bgGradient: "from-red-50 to-rose-100",
+                desc: "Sambal pedas mantap dari cabai pilihan."
+            }
+        ];
+
+        // =====================================================================
+        // 2. STATE APLIKASI
+        // =====================================================================
+        let selectedCategory = "Semua";
+        let searchQuery = "";
+        let cart = JSON.parse(localStorage.getItem('tokoNazarCart')) || [];
+
+        const FREE_SHIPPING_THRESHOLD = 100000;
+        const BASE_SHIPPING_FEE = 10000;
+        const STORE_WHATSAPP_NUMBER = "6281234567890"; // Nomor WA Toko Nazar
+
+        // =====================================================================
+        // 3. HELPER FORMAT RUPIAH & STORAGE
+        // =====================================================================
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        function saveCart() {
+            localStorage.setItem('tokoNazarCart', JSON.stringify(cart));
+        }
+
+        // =====================================================================
+        // 4. RENDER KATEGORI & PRODUK
+        // =====================================================================
+        function renderCategories() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${isActive
+                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                        : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700'
+                    }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('productCount');
+
+            // Filter produk berdasarkan kategori & pencarian
+            const filtered = PRODUCTS.filter(product => {
+                const matchCategory = selectedCategory === "Semua" || product.category === selectedCategory;
+                const matchSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    product.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            countLabel.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                // Cek apakah produk sudah ada di keranjang
+                const cartItem = cart.find(item => item.id === product.id);
+                const qtyInCart = cartItem ? cartItem.qty : 0;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-emerald-200 transition-all duration-200 flex flex-col overflow-hidden group">
+                        
+                        <!-- Area Ilustrasi / Foto Produk -->
+                        <div class="relative h-36 sm:h-44 bg-gradient-to-br ${product.bgGradient} flex items-center justify-center p-4 overflow-hidden">
+                            ${product.badge ? `
+                                <span class="absolute top-3 left-3 ${product.badgeColor} text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-lg shadow-xs z-10">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                            
+                            <span class="text-5xl sm:text-6xl transform group-hover:scale-110 transition-transform duration-300 select-none drop-shadow-xs">
+                                ${product.emoji}
+                            </span>
+
+                            <span class="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-xs text-slate-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border border-slate-200/60">
+                                ${product.unit}
+                            </span>
+                        </div>
+
+                        <!-- Detail Produk -->
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-medium text-emerald-600 block mb-1">${product.category}</span>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug line-clamp-2">${product.name}</h3>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-2 hidden sm:block">${product.desc}</p>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <!-- Harga -->
+                                <div class="mb-3">
+                                    ${product.oldPrice ? `
+                                        <span class="text-xs text-slate-400 line-through block">${formatRupiah(product.oldPrice)}</span>
+                                    ` : '<span class="text-xs text-transparent select-none block">-</span>'}
+                                    <span class="text-base sm:text-lg font-extrabold text-emerald-700">${formatRupiah(product.price)}</span>
+                                </div>
+
+                                <!-- Tombol Aksi Keranjang -->
+                                ${qtyInCart === 0 ? `
+                                    <button onclick="addToCart(${product.id})" 
+                                        class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-xs active:scale-95">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>Tambah ke Keranjang</span>
+                                    </button>
+                                ` : `
+                                    <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-1">
+                                        <button onclick="updateQty(${product.id}, -1)" class="w-8 h-8 rounded-lg bg-white text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold flex items-center justify-center shadow-2xs transition">
+                                            <i class="fa-solid fa-minus text-xs"></i>
+                                        </button>
+                                        <span class="font-bold text-sm text-emerald-900">${qtyInCart} di keranjang</span>
+                                        <button onclick="updateQty(${product.id}, 1)" class="w-8 h-8 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 font-bold flex items-center justify-center shadow-2xs transition">
+                                            <i class="fa-solid fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // 5. LOGIKA PENCARIAN REAL-TIME
+        // =====================================================================
+        function setupSearchInputs() {
+            const desktopInput = document.getElementById('searchInputDesktop');
+            const mobileInput = document.getElementById('searchInputMobile');
+            const clearDesktop = document.getElementById('clearSearchDesktop');
+            const clearMobile = document.getElementById('clearSearchMobile');
+
+            function handleSearch(val) {
+                searchQuery = val;
+                desktopInput.value = val;
+                mobileInput.value = val;
+
+                if (val.length > 0) {
+                    clearDesktop.classList.remove('hidden');
+                    clearMobile.classList.remove('hidden');
+                } else {
+                    clearDesktop.classList.add('hidden');
+                    clearMobile.classList.add('hidden');
+                }
+                renderProducts();
+            }
+
+            desktopInput.addEventListener('input', (e) => handleSearch(e.target.value));
+            mobileInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+            clearDesktop.addEventListener('click', () => handleSearch(''));
+            clearMobile.addEventListener('click', () => handleSearch(''));
+        }
+
+        function resetFilters() {
+            selectedCategory = "Semua";
+            searchQuery = "";
+            document.getElementById('searchInputDesktop').value = "";
+            document.getElementById('searchInputMobile').value = "";
+            document.getElementById('clearSearchDesktop').classList.add('hidden');
+            document.getElementById('clearSearchMobile').classList.add('hidden');
+            renderCategories();
+            renderProducts();
+        }
+
+        // =====================================================================
+        // 6. LOGIKA KERANJANG BELANJA
+        // =====================================================================
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    unit: product.unit,
+                    price: product.price,
+                    emoji: product.emoji,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            renderProducts();
+            updateCartUI();
+            showToast(`"${product.name}" ditambahkan ke keranjang!`);
+        }
+
+        function updateQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                const removedName = cart[index].name;
+                cart.splice(index, 1);
+                showToast(`"${removedName}" dihapus dari keranjang.`);
+            }
+
+            saveCart();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index !== -1) {
+                const removedName = cart[index].name;
+                cart.splice(index, 1);
+                saveCart();
+                renderProducts();
+                updateCartUI();
+                showToast(`"${removedName}" dihapus.`);
+            }
+        }
+
+        function updateCartUI() {
+            // Hitung total item & subtotal
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Badge Header & Floating Mobile Button
+            const badge = document.getElementById('cartBadge');
+            badge.textContent = totalItems;
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+            document.getElementById('floatingCartCount').textContent = `${totalItems} Item`;
+
+            // Update Progress Bar Gratis Ongkir
+            const progressBar = document.getElementById('shippingProgressBar');
+            const promoText = document.getElementById('shippingPromoText');
+            const progressPercent = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            progressBar.style.width = `${progressPercent}%`;
+
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                promoText.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> Selamat! Anda mendapatkan GRATIS ONGKIR!</span>`;
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                promoText.innerHTML = `Belanja <strong>${formatRupiah(remaining)}</strong> lagi untuk <strong>Gratis Ongkir!</strong>`;
+            }
+
+            // Render Isi Keranjang
+            const container = document.getElementById('cartItemsContainer');
+            const formSection = document.getElementById('checkoutFormSection');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-20 h-20 bg-slate-100 text-slate-300 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base">Keranjang Masih Kosong</h4>
+                        <p class="text-xs text-slate-500 mt-1 mb-5">Yuk, pilih berbagai kebutuhan sembako segar di Toko Nazar!</p>
+                        <button onclick="toggleCart()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+                            Mulai Belanja
+                        </button>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            formSection.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl shrink-0">
+                        ${item.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-slate-800 text-xs sm:text-sm truncate">${item.name}</h5>
+                        <span class="text-[11px] text-slate-500 block">${item.unit} • ${formatRupiah(item.price)}</span>
+                        <span class="text-xs font-extrabold text-emerald-700 mt-0.5 block">${formatRupiah(item.price * item.qty)}</span>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5">
+                        <button onclick="removeFromCart(${item.id})" class="text-slate-400 hover:text-red-500 text-xs p-1 transition" title="Hapus">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <div class="flex items-center gap-1.5 bg-slate-100 rounded-lg p-0.5">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md bg-white text-slate-700 hover:bg-emerald-600 hover:text-white text-xs font-bold flex items-center justify-center shadow-2xs transition">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md bg-white text-slate-700 hover:bg-emerald-600 hover:text-white text-xs font-bold flex items-center justify-center shadow-2xs transition">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Hitung Ongkir & Grand Total
+            const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
+            const addressWrapper = document.getElementById('addressInputWrapper');
+            const deliveryFeeLabel = document.getElementById('deliveryFeeLabel');
+
+            let shippingCost = 0;
+            if (deliveryMethod === 'delivery') {
+                addressWrapper.classList.remove('hidden');
+                if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                    shippingCost = 0;
+                    deliveryFeeLabel.innerHTML = `<span class="text-emerald-600 font-bold">Gratis Ongkir!</span>`;
+                } else {
+                    shippingCost = BASE_SHIPPING_FEE;
+                    deliveryFeeLabel.textContent = `Ongkir ${formatRupiah(BASE_SHIPPING_FEE)}`;
+                }
+            } else {
+                addressWrapper.classList.add('hidden');
+                shippingCost = 0;
+            }
+
+            const grandTotal = subtotal + shippingCost;
+
+            document.getElementById('cartSubtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('cartShippingCost').innerHTML = shippingCost === 0
+                ? `<span class="text-emerald-600 font-bold">Gratis (Rp 0)</span>`
+                : formatRupiah(shippingCost);
+            document.getElementById('cartGrandTotal').textContent = formatRupiah(grandTotal);
+        }
+
+        // Toggle Slide-Over Cart Drawer
+        function toggleCart() {
+            const overlay = document.getElementById('cartDrawerOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // =====================================================================
+        // 7. CHECKOUT & FORMAT PESAN WHATSAPP
+        // =====================================================================
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            const nameInput = document.getElementById('customerName');
+            const addressInput = document.getElementById('customerAddress');
+            const notesInput = document.getElementById('orderNotes');
+            const deliveryMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
+
+            const customerName = nameInput.value.trim();
+            const customerAddress = addressInput.value.trim();
+            const orderNotes = notesInput.value.trim();
+
+            // Validasi Form Sederhana (Tanpa alert)
+            if (!customerName) {
+                nameInput.focus();
+                nameInput.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+                showToast("Mohon isi Nama Lengkap pemesan terlebih dahulu.", "error");
+                setTimeout(() => nameInput.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20'), 2500);
+                return;
+            }
+
+            if (deliveryMethod === 'delivery' && !customerAddress) {
+                addressInput.focus();
+                addressInput.classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+                showToast("Mohon isi Alamat Lengkap pengiriman.", "error");
+                setTimeout(() => addressInput.classList.remove('border-red-500', 'ring-2', 'ring-red-500/20'), 2500);
+                return;
+            }
+
+            // Susun Ringkasan Pesanan
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let shippingCost = 0;
+            let methodText = "Ambil Sendiri di Toko Nazar";
+
+            if (deliveryMethod === 'delivery') {
+                shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : BASE_SHIPPING_FEE;
+                methodText = "Diantar Kurir Toko Nazar";
+            }
+
+            const grandTotal = subtotal + shippingCost;
+
+            let itemLines = cart.map((item, idx) =>
+                `${idx + 1}. ${item.name} (${item.unit}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`
+            ).join('\n');
+
+            let message = `Halo *Toko Nazar*! Saya ingin memesan sembako:\n\n`;
+            message += `*Daftar Pesanan:*\n${itemLines}\n\n`;
+            message += `Subtotal: ${formatRupiah(subtotal)}\n`;
+            message += `Ongkos Kirim: ${shippingCost === 0 ? 'GRATIS' : formatRupiah(shippingCost)}\n`;
+            message += `*Total Bayar: ${formatRupiah(grandTotal)}*\n\n`;
+            message += `*Detail Pemesan:*\n`;
+            message += `• Nama: ${customerName}\n`;
+            message += `• Metode: ${methodText}\n`;
+            if (deliveryMethod === 'delivery') {
+                message += `• Alamat: ${customerAddress}\n`;
+            }
+            if (orderNotes) {
+                message += `• Catatan: ${orderNotes}\n`;
+            }
+            message += `\nMohon segera diproses ya. Terima kasih!`;
+
+            // Tampilkan Modal Konfirmasi Interaktif
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+            document.getElementById('waMessagePreview').textContent = message;
+            document.getElementById('waDirectLink').href = waUrl;
+
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeOrderCleanup() {
+            // Kosongkan keranjang setelah diarahkan ke WhatsApp
+            setTimeout(() => {
+                cart = [];
+                saveCart();
+                renderProducts();
+                updateCartUI();
+                closeOrderModal();
+                toggleCart();
+                showToast("Terima kasih! Pesanan Anda telah diteruskan ke WhatsApp.");
+            }, 500);
+        }
+
+        // =====================================================================
+        // 8. TOAST NOTIFICATION HELPER
+        // =====================================================================
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            const bgColor = type === "error" ? "bg-red-600" : "bg-slate-900";
+            const icon = type === "error" ? "fa-circle-exclamation text-amber-300" : "fa-circle-check text-emerald-400";
+
+            toast.className = `${bgColor} text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger animasi masuk
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            // Hapus otomatis setelah 2.8 detik
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // =====================================================================
+        // 9. INISIALISASI HALAMAN
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            setupSearchInputs();
+            updateCartUI();
+        });
+    </script>
+</body>
+
+</html>
